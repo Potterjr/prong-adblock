@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="th">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ตั้งค่า Prong</title>
+    <link rel="icon" href="../icons/icon-32.png" />
+    <link rel="stylesheet" href="../ui/base.css" />
+    <link rel="stylesheet" href="options.css" />
+    <script src="../lib/procedural.js"></script>
+    <script type="module" src="options.js"></script>
+  </head>
+  <body>
+    <header class="top">
+      <img src="../icons/icon-48.png" width="28" height="28" alt="" />
+      <h1>Prong</h1>
+      <span class="version" id="version"></span>
+    </header>
+
+    <main>
+      <section class="card" aria-labelledby="lists-title">
+        <h2 id="lists-title">รายการตัวกรอง</h2>
+        <p class="hint">เลือกชุดตัวกรองที่ใช้บล็อก การเปลี่ยนแปลงมีผลกับหน้าที่โหลดหลังจากนี้</p>
+        <ul class="rows" id="lists"></ul>
+        <p class="error" id="lists-error" role="alert" hidden></p>
+      </section>
+
+      <section class="card" aria-labelledby="allow-title">
+        <h2 id="allow-title">เว็บที่หยุดบล็อก</h2>
+        <p class="hint">Prong จะไม่บล็อกอะไรเลยบนเว็บเหล่านี้ รวมถึงโดเมนย่อย</p>
+        <form class="inline" id="allow-form">
+          <input id="allow-input" type="text" inputmode="url" autocomplete="off" placeholder="เช่น example.com" aria-label="ชื่อเว็บที่จะหยุดบล็อก" />
+          <button class="button" type="submit">เพิ่ม</button>
+        </form>
+        <ul class="rows" id="allowlist"></ul>
+        <p class="empty" id="allow-empty">ยังไม่มีเว็บที่หยุดบล็อก</p>
+        <p class="error" id="allow-error" role="alert" hidden></p>
+      </section>
+
+      <section class="card" aria-labelledby="custom-title">
+        <h2 id="custom-title">ตัวกรองของฉัน</h2>
+        <p class="hint">
+          เขียนตัวกรองแบบเดียวกับ EasyList บรรทัดละหนึ่งตัว สิ่งที่เลือกซ่อนด้วยปุ่ม “ซ่อนองค์ประกอบ” ใน popup จะถูกเพิ่มไว้ที่นี่
+        </p>
+        <details class="syntax">
+          <summary>ตัวอย่างรูปแบบ</summary>
+          <table>
+            <tbody>
+              <tr><td><code>||ads.example.com^</code></td><td>บล็อกทุกคำขอไปยังโดเมนนี้และโดเมนย่อย</td></tr>
+              <tr><td><code>/banner/*.gif$image</code></td><td>บล็อกรูปภาพที่ URL ตรงกับรูปแบบ</td></tr>
+              <tr><td><code>@@||cdn.example.com^$script</code></td><td>ยกเว้น ไม่บล็อกสคริปต์จากโดเมนนี้</td></tr>
+              <tr><td><code>example.com##.sidebar-ad</code></td><td>ซ่อน element บนเว็บนี้</td></tr>
+              <tr><td><code>##.sponsored-box</code></td><td>ซ่อน element บนทุกเว็บ</td></tr>
+              <tr><td><code>@@||example.com^$generichide</code></td><td>ปิดการซ่อนแบบทุกเว็บ (generic) บนเว็บนี้</td></tr>
+              <tr><td><code>example.com##.post:has-text(ได้รับการสนับสนุน)</code></td><td>ซ่อน element ที่มีข้อความนี้ (procedural)</td></tr>
+              <tr><td><code>example.com##span.tag:has-text(AD):upward(2)</code></td><td>ซ่อนกรอบที่ครอบ element นั้นขึ้นไป 2 ชั้น</td></tr>
+              <tr><td><code>example.com##+js(set-constant, adBlockDetected, false)</code></td><td>scriptlet: กันเว็บตรวจจับตัวบล็อกโฆษณา</td></tr>
+              <tr><td><code>example.com##+js(nowoif)</code></td><td>scriptlet: ห้ามเว็บนี้เปิดหน้าต่างใหม่</td></tr>
+              <tr><td><code>||popads.example^$popup</code></td><td>ปิดแท็บ popup ที่เปิดไปยังโดเมนนี้</td></tr>
+              <tr><td><code>! ข้อความ</code></td><td>บรรทัดหมายเหตุ</td></tr>
+            </tbody>
+          </table>
+        </details>
+        <p class="hint">
+          scriptlet (<code>##+js(…)</code>) ในตัวกรองของฉันจะเริ่มทำงานทันทีที่หน้าเริ่มโหลด แต่อาจช้ากว่าสคริปต์ช่วงแรกสุดของเว็บ
+          ถ้าเว็บตรวจจับตัวบล็อกโฆษณาตั้งแต่วินาทีแรก ให้แจ้งผ่าน “รายงานปัญหาเว็บนี้” ใน popup
+        </p>
+        <textarea id="custom" spellcheck="false" autocomplete="off" rows="12" aria-label="ตัวกรองของฉัน"></textarea>
+        <div class="inline">
+          <button class="button primary" id="custom-save" type="button">บันทึก</button>
+          <span class="status" id="custom-status" role="status"></span>
+        </div>
+        <ul class="problems" id="custom-errors" aria-label="บรรทัดที่ใช้ไม่ได้"></ul>
+      </section>
+
+      <section class="card" aria-labelledby="backup-title">
+        <h2 id="backup-title">สำรองและกู้คืน</h2>
+        <p class="hint">บันทึกการตั้งค่าทั้งหมด (รายการตัวกรอง เว็บที่หยุดบล็อก และตัวกรองของฉัน) เป็นไฟล์ JSON</p>
+        <div class="inline">
+          <button class="button" id="export" type="button">ส่งออกเป็นไฟล์</button>
+          <label class="button" for="import-file">นำเข้าจากไฟล์…</label>
+          <input id="import-file" type="file" accept="application/json,.json" hidden />
+          <span class="status" id="backup-status" role="status"></span>
+        </div>
+      </section>
+
+      <footer class="foot">
+        ข้อมูลทั้งหมดเก็บอยู่ในเครื่องนี้เท่านั้น ·
+        <a href="../rules/ATTRIBUTION.txt" target="_blank" rel="noopener">ที่มาและสัญญาอนุญาตของตัวกรอง</a>
+      </footer>
+    </main>
+  </body>
+</html>

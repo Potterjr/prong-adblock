@@ -1,0 +1,40 @@
+[Adblock Plus 2.0]
+! Title: Prong Fixes
+! Version: 202612020000
+! Description: Prong's own filters for ads the big lists cannot reach without scriptlets,
+!   starting with YouTube video ads. Scriptlets run only on the sites listed here.
+! License: same as the Prong source code
+!
+! ---------------------------------------------------------------------------
+! YouTube: remove ad data from the player configuration
+! ---------------------------------------------------------------------------
+! First page load: the player config is an inline object assigned to this global.
+youtube.com,youtube-nocookie.com##+js(set-constant, ytInitialPlayerResponse.adPlacements, undefined)
+youtube.com,youtube-nocookie.com##+js(set-constant, ytInitialPlayerResponse.adSlots, undefined)
+youtube.com,youtube-nocookie.com##+js(set-constant, ytInitialPlayerResponse.playerAds, undefined)
+! Navigating inside the site fetches the config as JSON from /youtubei/v1/player.
+youtube.com,youtube-nocookie.com##+js(json-prune, playerResponse.adPlacements playerResponse.adSlots playerResponse.playerAds adPlacements adSlots playerAds)
+youtube.com,youtube-nocookie.com##+js(json-prune-fetch-response, adPlacements adSlots playerAds, , propsToMatch, /\/youtubei\/v1\/player/)
+youtube.com,youtube-nocookie.com##+js(json-prune-xhr-response, adPlacements adSlots playerAds, , propsToMatch, /\/youtubei\/v1\/player/)
+!
+! ---------------------------------------------------------------------------
+! YouTube: leftover ad UI
+! ---------------------------------------------------------------------------
+youtube.com##ytd-ad-slot-renderer
+youtube.com##ytd-in-feed-ad-layout-renderer
+youtube.com##ytd-promoted-sparkles-web-renderer
+youtube.com##ytd-banner-promo-renderer
+youtube.com##ytd-statement-banner-renderer
+youtube.com##ytd-companion-slot-renderer
+youtube.com###player-ads
+youtube.com###masthead-ad
+youtube.com##.ytp-ad-module
+youtube.com##ytd-rich-item-renderer:has(ytd-ad-slot-renderer)
+!
+! ---------------------------------------------------------------------------
+! YouTube: ad tracking requests
+! ---------------------------------------------------------------------------
+||youtube.com/api/stats/ads^
+||youtube.com/pagead/
+||youtube.com/ptracking^
+||youtube.com/get_midroll_

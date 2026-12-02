@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="th">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Prong</title>
+    <link rel="stylesheet" href="../ui/base.css" />
+    <link rel="stylesheet" href="popup.css" />
+    <script type="module" src="popup.js"></script>
+  </head>
+  <body data-state="loading">
+    <header class="bar">
+      <img src="../icons/icon-32.png" width="20" height="20" alt="" />
+      <span class="brand">Prong</span>
+      <span class="version" id="version"></span>
+    </header>
+
+    <main>
+      <section class="site" aria-live="polite">
+        <p class="label">เว็บไซต์นี้</p>
+        <p class="host" id="host"></p>
+        <p class="status"><span class="dot" aria-hidden="true"></span><span id="status-text"></span></p>
+        <p class="detail" id="detail"></p>
+      </section>
+
+      <label class="toggle-row" for="toggle">
+        <span class="toggle-text">
+          <span class="toggle-title">บล็อกโฆษณาบนเว็บนี้</span>
+          <span class="toggle-hint">ปิดไว้ถ้าเว็บแสดงผลผิดปกติ หน้าจะโหลดใหม่ให้อัตโนมัติ</span>
+        </span>
+        <input id="toggle" class="switch" type="checkbox" role="switch" />
+      </label>
+
+      <button id="pick" class="button pick" type="button">ซ่อนองค์ประกอบบนหน้านี้…</button>
+      <button id="report" class="text-link report" type="button">รายงานปัญหาเว็บนี้</button>
+
+      <section class="unsupported">
+        <p class="host">ใช้งานไม่ได้ในหน้านี้</p>
+        <p class="detail">Prong ทำงานกับหน้าเว็บ http และ https เท่านั้น ไม่รวมหน้าตั้งค่าของเบราว์เซอร์</p>
+      </section>
+
+      <p class="error" id="error" role="alert" hidden></p>
+    </main>
+
+    <footer class="bar footer">
+      <span class="lists" id="lists"></span>
+      <button class="link" id="open-options" type="button">ตั้งค่า</button>
+    </footer>
+  </body>
+</html>

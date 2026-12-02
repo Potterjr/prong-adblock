@@ -1,0 +1,28 @@
+{
+  "name": "prong",
+  "version": "0.3.0",
+  "private": true,
+  "description": "Manifest V3 ad blocker for Chrome/Edge using EasyList and EasyList Thailand",
+  "type": "module",
+  "scripts": {
+    "build": "npm run build:icons && npm run build:rules",
+    "build:icons": "node scripts/make-icons.mjs",
+    "build:rules": "node scripts/build-rules.mjs",
+    "build:rules:offline": "node scripts/build-rules.mjs --offline",
+    "test": "node --test tests/*.test.mjs",
+    "test:e2e": "node --test --test-concurrency=1 tests/e2e/*.test.mjs",
+    "try": "node scripts/try-browser.mjs",
+    "package": "node scripts/package.mjs",
+    "bump-version": "node scripts/bump-version.mjs",
+    "build:firefox": "node scripts/build-firefox.mjs",
+    "lint:firefox": "node scripts/build-firefox.mjs && npx --yes web-ext@8 lint --source-dir dist/firefox",
+    "package:firefox": "node scripts/build-firefox.mjs && node scripts/package.mjs --firefox",
+    "store:screenshots": "node scripts/store-screenshots.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "playwright": "^1.65.2"
+  }
+}

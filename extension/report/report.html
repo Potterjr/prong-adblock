@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="th">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>รายงานปัญหา · Prong</title>
+    <link rel="icon" href="../icons/icon-32.png" />
+    <link rel="stylesheet" href="../ui/base.css" />
+    <link rel="stylesheet" href="../options/options.css" />
+    <link rel="stylesheet" href="report.css" />
+    <script type="module" src="report.js"></script>
+  </head>
+  <body data-state="loading">
+    <header class="top">
+      <img src="../icons/icon-48.png" width="28" height="28" alt="" />
+      <h1>รายงานปัญหาเว็บ</h1>
+    </header>
+
+    <main>
+      <p class="error" id="missing" hidden>ไม่พบแท็บที่จะรายงาน เปิดหน้านี้จากปุ่ม “รายงานปัญหาเว็บนี้” ใน popup ของ Prong</p>
+
+      <section class="card" aria-labelledby="site-title">
+        <h2 id="site-title">เว็บที่มีปัญหา</h2>
+        <p class="site-url" id="site"></p>
+        <label class="check">
+          <input type="checkbox" id="full-url" />
+          <span>ใส่ URL แบบเต็ม (รวมส่วนหลังเครื่องหมาย ? ซึ่งอาจมีข้อมูลส่วนตัว)</span>
+        </label>
+      </section>
+
+      <section class="card" aria-labelledby="problem-title">
+        <h2 id="problem-title">ปัญหาคืออะไร</h2>
+        <div class="choices" role="radiogroup" aria-labelledby="problem-title">
+          <label class="check"><input type="radio" name="problem" value="ads" checked /> <span>ยังเห็นโฆษณา</span></label>
+          <label class="check"><input type="radio" name="problem" value="broken" /> <span>เว็บแสดงผลผิดหรือใช้งานบางส่วนไม่ได้</span></label>
+          <label class="check"><input type="radio" name="problem" value="adblock-wall" /> <span>เว็บบอกให้ปิดตัวบล็อกโฆษณา</span></label>
+          <label class="check"><input type="radio" name="problem" value="other" /> <span>อื่น ๆ</span></label>
+        </div>
+        <textarea id="details" rows="5" placeholder="อธิบายเพิ่มเติม เช่น โฆษณาอยู่ตรงไหนของหน้า หรือปุ่มไหนกดไม่ได้" aria-label="รายละเอียด"></textarea>
+      </section>
+
+      <section class="card" aria-labelledby="send-title">
+        <h2 id="send-title">ส่งรายงาน</h2>
+        <p class="hint">
+          Prong ไม่ส่งข้อมูลใดออกไปเอง ปุ่มด้านล่างจะเปิดหน้า issue ของผู้ดูแลตัวกรองพร้อมกรอกรายงานไว้ให้
+          คุณตรวจแก้ได้ก่อนกดส่งเอง (ต้องมีบัญชี GitHub) หรือคัดลอกไปส่งช่องทางอื่น
+        </p>
+        <label class="field">
+          <span>ส่งถึง</span>
+          <select id="destination"></select>
+        </label>
+        <pre class="preview" id="preview" aria-label="ตัวอย่างรายงาน"></pre>
+        <div class="inline">
+          <a class="button primary" id="open-issue" target="_blank" rel="noopener noreferrer">เปิดหน้ารายงาน</a>
+          <button class="button" id="copy" type="button">คัดลอกรายงาน</button>
+          <span class="status" id="status" role="status"></span>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>
