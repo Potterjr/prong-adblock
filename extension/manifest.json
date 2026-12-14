@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "Prong",
   "short_name": "Prong",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "description": "บล็อกโฆษณา ตัวติดตาม และป๊อปอัปด้วย EasyList, EasyList Thailand และ EasyPrivacy ทำงานในเครื่องทั้งหมด",
   "minimum_chrome_version": "120",
   "permissions": [

@@ -1,6 +1,6 @@
 Filter lists bundled in this extension (converted to DNR rules):
 
-EasyList (version 202612020322)
+EasyList (version 202612141639)
   Source:  https://easylist.to/easylist/easylist.txt
   License: GPLv3 / CC BY-SA 3.0 — https://easylist.to/pages/licence.html
 
@@ -8,7 +8,7 @@ EasyList Thailand (version 202610192306)
   Source:  https://raw.githubusercontent.com/easylist-thailand/easylist-thailand/master/subscription/easylist-thailand.txt
   License: https://github.com/easylist-thailand/easylist-thailand/blob/master/LICENSE
 
-EasyPrivacy (version 202612020317)
+EasyPrivacy (version 202612141639)
   Source:  https://easylist.to/easylist/easyprivacy.txt
   License: GPLv3 / CC BY-SA 3.0 — https://easylist.to/pages/licence.html
 
